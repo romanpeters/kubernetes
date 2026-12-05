@@ -56,7 +56,7 @@ spec:
               mountPath: /opt/tools
       containers:
         - name: runner
-          image: docker.io/gitea/runner:5.2.4@sha256:e8b3c7a5ed435fec38d1faf730cb784606cdd1c02e8543b6b96525b53281e60a
+          image: docker.io/gitea/runner:6.2.0@sha256:925419dcd27524bcd461bb8c8de7dfca5a8bcd9762c61d4135a64d97c848291c
           imagePullPolicy: IfNotPresent
           env:
             - name: TZ
