@@ -64,6 +64,10 @@ spec:
               value: "3000"
             - name: FORGEJO__server__APP_DATA_PATH
               value: /data
+            # Coolify runs outside the cluster on the LAN; webhooks to it are
+            # private addresses, which Forgejo blocks unless allowlisted.
+            - name: FORGEJO__webhook__ALLOWED_HOST_LIST
+              value: "spaces.romanpeters.nl,10.10.20.140"
             # Authentik OIDC login. Three things are load-bearing here:
             # - the section separator is a single "__", so the section has to be
             #   written as "oauth2.authentik" - "oauth2__authentik" lands the keys
