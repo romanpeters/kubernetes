@@ -54,6 +54,13 @@ data:
         metrics_path: /metrics
         static_configs:
           - targets: ['tautulli-library-exporter.monitoring.svc.cluster.local:9101']
+      - job_name: zigbee2mqtt-health
+        metrics_path: /metrics
+        scrape_interval: 60s
+        static_configs:
+          - targets: ['10.10.20.30:9101']
+            labels:
+              service: zigbee2mqtt
   alert_rules.yml: |
     groups:
       - name: kubernetes-pods
@@ -153,3 +160,37 @@ data:
             annotations:
               summary: Traefik VIP down
               description: VIP {{ $labels.instance }} is not reachable from the cluster.
+      - name: zigbee2mqtt
+        rules:
+          - alert: ZigbeeLinkWedged
+            expr: zigbee2mqtt_invalid_param_10m >= 5
+            for: 10m
+            labels:
+              severity: warning
+            annotations:
+              summary: Zigbee2MQTT cannot send ZCL commands
+              description: "{{ $value }} INVALID_PARAM errors in the last 10 minutes while the coordinator is reachable. The TCP session to the SLZB-06 is wedged; restart the Zigbee2MQTT addon rather than touching the coordinator."
+          - alert: ZigbeeCoordinatorUnreachable
+            expr: zigbee2mqtt_coordinator_tcp_up == 0
+            for: 5m
+            labels:
+              severity: critical
+            annotations:
+              summary: SLZB-06 coordinator unreachable
+              description: "TCP 10.10.12.7:6638 is not reachable from the Home Assistant VM, so every Zigbee device is offline. Check power and network on the coordinator before restarting the addon."
+          - alert: ZigbeeBridgeDown
+            expr: zigbee2mqtt_bridge_up == 0
+            for: 5m
+            labels:
+              severity: warning
+            annotations:
+              summary: Zigbee2MQTT bridge offline
+              description: "Home Assistant reports the Zigbee2MQTT bridge connection state as off."
+          - alert: ZigbeeHealthProbeFailing
+            expr: zigbee2mqtt_exporter_probe_success == 0
+            for: 15m
+            labels:
+              severity: info
+            annotations:
+              summary: Zigbee2MQTT health exporter cannot complete its probe
+              description: "The exporter on 10.10.20.30 could not read the addon log or the HA API, so Zigbee health is unknown."
