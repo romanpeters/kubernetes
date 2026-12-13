@@ -14,3 +14,7 @@ spec:
   # coolify-host middleware), so Coolify's Traefik routes it to the app and
   # presents the matching Let's Encrypt certificate.
   serverName: hello.spaces.romanpeters.nl
+  # The hop is Coolify's own Traefik on the LAN with a Let's Encrypt cert; the
+  # backend address is an IP, so verification against the dialed name fails
+  # unless serverName is honoured. Same trade-off as proxmox-transport.
+  insecureSkipVerify: true
