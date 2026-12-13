@@ -1,0 +1,16 @@
+apiVersion: traefik.io/v1alpha1
+kind: ServersTransport
+metadata:
+  name: coolify-transport
+  namespace: infrastructure
+  labels:
+    app.kubernetes.io/name: coolify-transport
+    app.kubernetes.io/instance: coolify-transport-prod
+    app.kubernetes.io/part-of: homelab
+    app.kubernetes.io/managed-by: flux
+    exposure: internal
+spec:
+  # The request carries Host: <app>.spaces.romanpeters.nl (see the
+  # coolify-host middleware), so Coolify's Traefik routes it to the app and
+  # presents the matching Let's Encrypt certificate.
+  serverName: hello.spaces.romanpeters.nl

@@ -1,0 +1,17 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: coolify-host
+  namespace: infrastructure
+  labels:
+    app.kubernetes.io/name: coolify-host
+    app.kubernetes.io/instance: coolify-host-prod
+    app.kubernetes.io/part-of: homelab
+    app.kubernetes.io/managed-by: flux
+    exposure: internal
+spec:
+  # Rewrite the Host header to the app's Coolify domain: Coolify's Traefik
+  # routes on Host, and the public hostname in front of it is only an alias.
+  headers:
+    customRequestHeaders:
+      Host: hello.spaces.romanpeters.nl

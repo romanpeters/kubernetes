@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: hello
+  namespace: infrastructure
+  annotations:
+    external-dns: external
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure-int,websecure-pub
+    # Serve the Coolify app (hello.spaces.romanpeters.nl) behind the public
+    # name; the backend is HTTPS with the Coolify Traefik certificate, and the
+    # Host header is rewritten so Coolify routes it.
+    traefik.ingress.kubernetes.io/service.serversscheme: https
+    traefik.ingress.kubernetes.io/service.serverstransport: infrastructure-coolify-transport@kubernetescrd
+    traefik.ingress.kubernetes.io/router.middlewares: infrastructure-coolify-host@kubernetescrd
+  labels:
+    app.kubernetes.io/name: hello
+    app.kubernetes.io/instance: hello-prod
+    app.kubernetes.io/part-of: homelab
+    app.kubernetes.io/managed-by: flux
+    exposure: public
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: hello.romanpeters.nl
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: coolify-external
+                port:
+                  name: https

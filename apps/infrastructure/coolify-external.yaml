@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: coolify-external
+  namespace: infrastructure
+  labels:
+    app.kubernetes.io/name: coolify-external
+    app.kubernetes.io/instance: coolify-external-prod
+    app.kubernetes.io/part-of: homelab
+    app.kubernetes.io/managed-by: flux
+    exposure: public
+spec:
+  type: ClusterIP
+  ports:
+    - name: https
+      port: 443
+      targetPort: 443
+      protocol: TCP
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: coolify-external
+  namespace: infrastructure
+  labels:
+    app.kubernetes.io/name: coolify-external
+    app.kubernetes.io/instance: coolify-external-prod
+    app.kubernetes.io/part-of: homelab
+    app.kubernetes.io/managed-by: flux
+    exposure: public
+subsets:
+  - addresses:
+      # Coolify (LXC 140) and its own Traefik. Public hostnames in front of it
+      # are proxied here so the app is served from Coolify, not from a bucket.
+      - ip: 10.10.20.140
+    ports:
+      - name: https
+        port: 443

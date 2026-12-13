@@ -27,7 +27,7 @@ resources:
   - garage-web-code-honden-auth-ingress.yaml
   - garage-web-based-ingress.yaml
   - garage-web-dev-ingress.yaml
-  - garage-web-hello-ingress.yaml
+  - hello-ingress.yaml
   - romanpeters-root-alias.yaml
   - garage-webui-deployment.yaml
   - garage-webui-service.yaml
@@ -51,6 +51,9 @@ resources:
   - homepage-tv-service.yaml
   - homepage-tv-ingress.yaml
   - homepage-tv-redirects.yaml
+  - coolify-external.yaml
+  - coolify-transport.yaml
+  - coolify-host-middleware.yaml
   - traefik-external-services.yaml
   - traefik-external-ingressroutes.yaml
   - traefik-proxmox-transport.yaml
