@@ -61,6 +61,13 @@ data:
           - targets: ['10.10.20.30:9101']
             labels:
               service: zigbee2mqtt
+      - job_name: media-nfs
+        metrics_path: /metrics
+        scrape_interval: 60s
+        static_configs:
+          - targets: ['10.10.20.30:9102']
+            labels:
+              service: media-nfs
   alert_rules.yml: |
     groups:
       - name: kubernetes-pods
@@ -194,3 +201,29 @@ data:
             annotations:
               summary: Zigbee2MQTT health exporter cannot complete its probe
               description: "The exporter on 10.10.20.30 could not read the addon log or the HA API, so Zigbee health is unknown."
+      - name: media-share
+        rules:
+          - alert: MediaShareUnmounted
+            expr: media_share_mounted == 0
+            for: 5m
+            labels:
+              severity: critical
+            annotations:
+              summary: Media share is not mounted on {{ $labels.host }}
+              description: "/mnt/media on {{ $labels.host }} is not an NFS mount. Plex and the arr apps will fail to read or write media until it is remounted (check the export on 10.10.10.3 and run mount -a on that host)."
+          - alert: MediaShareUnreadable
+            expr: media_share_probe_success == 0
+            for: 10m
+            labels:
+              severity: warning
+            annotations:
+              summary: Media share stalls on {{ $labels.host }}
+              description: "A stat of /mnt/media on {{ $labels.host }} did not return within the probe timeout. That is the signature of a stale NFS handle: the apps look slow rather than broken. Check the NFS server before restarting the consumers."
+          - alert: MediaShareLowSpace
+            expr: (media_share_free_bytes / media_share_size_bytes) < 0.10
+            for: 30m
+            labels:
+              severity: warning
+            annotations:
+              summary: Media share is below 10% free
+              description: "{{ $labels.host }} sees {{ $value | humanizePercentage }} free on /mnt/media. Downloads and imports will start failing once it fills."
