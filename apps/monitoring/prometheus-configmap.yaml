@@ -68,6 +68,13 @@ data:
           - targets: ['10.10.20.30:9102']
             labels:
               service: media-nfs
+      - job_name: nordvpn
+        metrics_path: /metrics
+        scrape_interval: 60s
+        static_configs:
+          - targets: ['10.10.20.30:9103']
+            labels:
+              service: nordvpn
   alert_rules.yml: |
     groups:
       - name: kubernetes-pods
@@ -227,3 +234,29 @@ data:
             annotations:
               summary: Media share is below 10% free
               description: "{{ $labels.host }} sees {{ $value | humanizePercentage }} free on /mnt/media. Downloads and imports will start failing once it fills."
+      - name: nordvpn
+        rules:
+          - alert: NordVPNDown
+            expr: (kube_deployment_spec_replicas{namespace="media",deployment="media-vpn"} > 0) and nordvpn_tunnel_up == 0
+            for: 10m
+            labels:
+              severity: critical
+            annotations:
+              summary: NordVPN tunnel is down
+              description: "media-vpn is meant to be running but gluetun reports no OpenVPN link. Transmission, slskd and searxng have no egress in this state, so every grab stalls at 0%. Check the gluetun log for AUTH_FAILED or handshake errors."
+          - alert: NordVPNAuthLockout
+            expr: nordvpn_auth_failures_10m >= 5
+            for: 10m
+            labels:
+              severity: warning
+            annotations:
+              summary: NordVPN is rejecting the account credentials
+              description: "{{ $value }} AUTH_FAILED in the last 10 minutes. Repeated retries keep the account locked, so holding the tunnel down for a longer cool-off is the fix, not more restarts."
+          - alert: NordVPNPodMissing
+            expr: (kube_deployment_spec_replicas{namespace="media",deployment="media-vpn"} > 0) and nordvpn_pod_running == 0
+            for: 5m
+            labels:
+              severity: warning
+            annotations:
+              summary: media-vpn pod is not running
+              description: "The deployment asks for replicas but no media-vpn pod exists — check kube events for scheduling or image pull failures."
