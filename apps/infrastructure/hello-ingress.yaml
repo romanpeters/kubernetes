@@ -6,11 +6,10 @@ metadata:
   annotations:
     external-dns: external
     traefik.ingress.kubernetes.io/router.entrypoints: websecure-int,websecure-pub
-    # Serve the Coolify app (hello.spaces.romanpeters.nl) behind the public
-    # name; the backend is HTTPS with the Coolify Traefik certificate, and the
-    # Host header is rewritten so Coolify routes it.
+    # hello.romanpeters.nl stays the public name; it proxies to the Coolify app
+    # hello.spaces.romanpeters.nl over HTTPS and rewrites Host so Coolify routes
+    # the request to that app.
     traefik.ingress.kubernetes.io/service.serversscheme: https
-    traefik.ingress.kubernetes.io/service.serverstransport: infrastructure-coolify-transport@kubernetescrd
     traefik.ingress.kubernetes.io/router.middlewares: infrastructure-coolify-host@kubernetescrd
   labels:
     app.kubernetes.io/name: hello

@@ -52,7 +52,6 @@ resources:
   - homepage-tv-ingress.yaml
   - homepage-tv-redirects.yaml
   - coolify-external.yaml
-  - coolify-transport.yaml
   - coolify-host-middleware.yaml
   - traefik-external-services.yaml
   - traefik-external-ingressroutes.yaml
