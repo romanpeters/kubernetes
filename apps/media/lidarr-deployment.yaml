@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: lidarr
-          image: lscr.io/linuxserver/lidarr:3.1.6@sha256:32d576b97dadac6ea045fa884e7bf3db24428c4c9e3c2f7a6ac9fef4b4a16462
+          image: lscr.io/linuxserver/lidarr:3.1.6@sha256:6713e0119fc5f56fd3beedd71f2f517a69d205233f0fee49b221fb4e0107f12b
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
