@@ -25,7 +25,7 @@ spec:
           restartPolicy: OnFailure
           containers:
             - name: configarr
-              image: ghcr.io/raydak-labs/configarr:1.38.0@sha256:36d15adcc815557409a9437bc51468edfd1ac05ef6b46336dff650a56d2cc6a3
+              image: ghcr.io/raydak-labs/configarr:1.43.0@sha256:dbd8ae0be2f5a4caaaa0299297f12008adb26aa1ae32f4adbb5bcf06f4dee040
               imagePullPolicy: IfNotPresent
               volumeMounts:
                 - name: config
