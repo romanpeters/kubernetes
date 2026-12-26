@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: n8n
-          image: n8nio/n8n:3.0.1@sha256:4ebd866ae91d222ffa6dd3731eade80ba71b4d13f7470172a7e66a81fe31faa0
+          image: n8nio/n8n:3.8.2@sha256:8a9a8078a143bbd0ef31110b55d3cd4c3733fab5b475e18c36bca11b29974278
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
