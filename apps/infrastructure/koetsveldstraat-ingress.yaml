@@ -1,0 +1,28 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: koetsveldstraat
+  annotations:
+    external-dns: external
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure-int,websecure-pub
+    traefik.ingress.kubernetes.io/router.middlewares: infrastructure-koetsveldstraat-host@kubernetescrd
+    traefik.ingress.kubernetes.io/service.serversscheme: https
+  labels:
+    app.kubernetes.io/name: koetsveldstraat
+    app.kubernetes.io/instance: koetsveldstraat-prod
+    app.kubernetes.io/part-of: homelab
+    app.kubernetes.io/managed-by: flux
+    exposure: public
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: koetsveldstraat.romanpeters.nl
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: koetsveldstraat-coolify
+                port:
+                  name: http

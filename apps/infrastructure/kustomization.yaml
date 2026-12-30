@@ -53,6 +53,9 @@ resources:
   - homepage-tv-redirects.yaml
   - coolify-external.yaml
   - coolify-host-middleware.yaml
+  - koetsveldstraat-host-middleware.yaml
+  - koetsveldstraat-service.yaml
+  - koetsveldstraat-ingress.yaml
   - traefik-external-services.yaml
   - traefik-external-ingressroutes.yaml
   - traefik-proxmox-transport.yaml

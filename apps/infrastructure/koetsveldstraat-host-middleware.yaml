@@ -1,0 +1,16 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: koetsveldstraat-host
+  labels:
+    app.kubernetes.io/name: koetsveldstraat-host
+    app.kubernetes.io/instance: koetsveldstraat-host-prod
+    app.kubernetes.io/part-of: homelab
+    app.kubernetes.io/managed-by: flux
+    exposure: public
+spec:
+  headers:
+    customRequestHeaders:
+      # Coolify's Traefik routes on Host; serve the spaces hostname behind the
+      # public romanpeters.nl name.
+      Host: koetsveldstraat.spaces.romanpeters.nl
