@@ -54,9 +54,6 @@ resources:
   - coolify-host-middleware.yaml
   - koetsveldstraat-host-middleware.yaml
   - koetsveldstraat-service.yaml
-  - gram-host-middleware.yaml
-  - gram-service.yaml
-  - gram-ingress.yaml
   - dev-ingress.yaml
   - traefik-external-services.yaml
   - traefik-external-ingressroutes.yaml
