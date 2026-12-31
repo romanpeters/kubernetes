@@ -5,7 +5,7 @@ metadata:
   annotations:
     external-dns: external
     traefik.ingress.kubernetes.io/router.entrypoints: websecure-int,websecure-pub
-    traefik.ingress.kubernetes.io/router.middlewares: infrastructure-gram-host@kubernetescrd
+    traefik.ingress.kubernetes.io/router.middlewares: infrastructure-koetsveldstraat-host@kubernetescrd
     traefik.ingress.kubernetes.io/service.serversscheme: https
   labels:
     app.kubernetes.io/name: dev
@@ -23,6 +23,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: gram-coolify
+                name: koetsveldstraat-coolify
                 port:
                   name: http
