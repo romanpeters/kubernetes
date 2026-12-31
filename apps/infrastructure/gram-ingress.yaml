@@ -1,0 +1,28 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gram
+  annotations:
+    external-dns: external
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure-int,websecure-pub
+    traefik.ingress.kubernetes.io/router.middlewares: infrastructure-gram-host@kubernetescrd
+    traefik.ingress.kubernetes.io/service.serversscheme: https
+  labels:
+    app.kubernetes.io/name: gram
+    app.kubernetes.io/instance: gram-prod
+    app.kubernetes.io/part-of: homelab
+    app.kubernetes.io/managed-by: flux
+    exposure: public
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: gram.romanpeters.nl
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: gram-coolify
+                port:
+                  name: http
