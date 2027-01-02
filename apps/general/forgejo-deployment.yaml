@@ -24,7 +24,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: forgejo
-          image: codeberg.org/forgejo/forgejo:17.0.1@sha256:fcd19ff4ebc85fb098a67e8e1d0d5a84d07dd6e8a23edcfdfd5b71a6178953be
+          image: codeberg.org/forgejo/forgejo:17.0.5@sha256:cc87192575a363d76959d00d45a59d6412e965b48f06d43dca326fbbfaa0a8c5
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
